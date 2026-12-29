@@ -1,0 +1,15 @@
+{
+  "name": "shopvui-testbed",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:bo-chay": "node --test cong-cu/bo-chay.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

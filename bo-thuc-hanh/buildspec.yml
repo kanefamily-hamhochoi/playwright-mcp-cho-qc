@@ -1,0 +1,32 @@
+# Chạy testbed trên AWS CodeBuild. Cách gắn vào dự án và đặt lịch: xem bước 13 trong HUONG-DAN.md.
+# Dùng image aws/codebuild/standard:7.0, có sẵn Google Chrome.
+version: 0.2
+
+# Bỏ dấu # khi cần. Mật khẩu lấy từ Systems Manager Parameter Store.
+# env:
+#   variables:
+#     BASE_URL: https://dia-chi-web-test
+#   parameter-store:
+#     QC_MAT_KHAU: /testbed/qc-mat-khau
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+    commands:
+      - npm ci
+  build:
+    commands:
+      - npx playwright test
+
+reports:
+  testbed:
+    base-directory: test-results
+    files:
+      - junit.xml
+    file-format: JUNITXML
+
+artifacts:
+  files:
+    - testbed/**/*
+    - playwright-report/**/*

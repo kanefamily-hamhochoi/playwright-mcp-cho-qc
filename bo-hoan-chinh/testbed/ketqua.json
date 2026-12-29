@@ -1,0 +1,42 @@
+[
+  {
+    "TC_ID": "TC01",
+    "Ket_qua": "PASS",
+    "Buoc_loi": "",
+    "Mong_doi": "",
+    "Thuc_te": "",
+    "Anh": ""
+  },
+  {
+    "TC_ID": "TC02",
+    "Ket_qua": "PASS",
+    "Buoc_loi": "",
+    "Mong_doi": "",
+    "Thuc_te": "",
+    "Anh": ""
+  },
+  {
+    "TC_ID": "TC03",
+    "Ket_qua": "PASS",
+    "Buoc_loi": "",
+    "Mong_doi": "",
+    "Thuc_te": "",
+    "Anh": ""
+  },
+  {
+    "TC_ID": "TC04",
+    "Ket_qua": "PASS",
+    "Buoc_loi": "",
+    "Mong_doi": "",
+    "Thuc_te": "",
+    "Anh": ""
+  },
+  {
+    "TC_ID": "TC05",
+    "Ket_qua": "FAIL",
+    "Buoc_loi": "9",
+    "Mong_doi": "Tổng tiền 450.000 đ",
+    "Thuc_te": "Tổng tiền 490.000 đ",
+    "Anh": "TC05.png"
+  }
+]

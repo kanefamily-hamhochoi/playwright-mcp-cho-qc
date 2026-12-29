@@ -1,0 +1,55 @@
+# Chạy testbed mỗi ngày trên Azure DevOps. Cách gắn vào dự án: xem bước 11 trong HUONG-DAN.md.
+trigger: none
+pr: none
+
+schedules:
+  - cron: '0 0 * * *' # giờ UTC, tức 7:00 sáng giờ Việt Nam
+    displayName: Chạy testbed hằng ngày
+    branches:
+      include:
+        - main
+    always: true # chạy cả khi code không thay đổi
+
+# Web nội bộ thì thay bằng self-hosted agent đã cài Chrome:
+# pool:
+#   name: TEN_AGENT_POOL
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UseNode@1
+    displayName: Cài Node.js
+    inputs:
+      version: '24.x'
+
+  - script: npm ci
+    displayName: Cài thư viện
+
+  - script: npx playwright test
+    displayName: Chạy testbed
+    # Bỏ dấu # khi cần. Mật khẩu phải khai báo là secret variable của pipeline.
+    # env:
+    #   BASE_URL: https://dia-chi-web-test
+    #   QC_MAT_KHAU: $(QC_MAT_KHAU)
+
+  - task: PublishTestResults@2
+    displayName: Đưa kết quả lên tab Tests
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: test-results/junit.xml
+      testRunTitle: Testbed
+
+  - task: PublishPipelineArtifact@1
+    displayName: Lưu báo cáo Excel và ảnh lỗi
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: testbed
+      artifact: bao-cao-excel
+
+  - task: PublishPipelineArtifact@1
+    displayName: Lưu báo cáo HTML
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: playwright-report
+      artifact: bao-cao-html

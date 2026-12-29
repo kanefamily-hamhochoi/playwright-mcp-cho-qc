@@ -1,0 +1,8 @@
+(1) Thử Playwright MCP
+Dùng Playwright MCP mở http://localhost:3000 và cho tôi biết trang có những nút nào.
+
+(2) Chuyển Excel manual sang testbed
+/manual-sang-testbed Chuyển file testcases/ShopVui_Manual.xlsx sang testbed. Chỗ nào chưa rõ thì hỏi tôi.
+
+(3) Chạy testbed
+/chay-testbed Chạy file testbed/ShopVui_Testbed.xlsx và ghi báo cáo ra testbed/BaoCao.xlsx

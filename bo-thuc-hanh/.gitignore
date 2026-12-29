@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+playwright-report/
+~$*
+.DS_Store
+# Kết quả sinh ra sau mỗi lần chạy
+testbed/BaoCao.xlsx
+testbed/ketqua.json
+testbed/*.png

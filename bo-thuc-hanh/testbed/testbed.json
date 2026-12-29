@@ -1,0 +1,276 @@
+{
+  "CauHinh": [
+    {
+      "Khoa": "base_url",
+      "Gia_tri": "http://localhost:3000"
+    }
+  ],
+  "DuLieu": [
+    {
+      "Ten": "email",
+      "Gia_tri": "qc.demo@shopvui.test"
+    },
+    {
+      "Ten": "mat_khau",
+      "Gia_tri": "Demo@123"
+    },
+    {
+      "Ten": "mat_khau_sai",
+      "Gia_tri": "Sai@999"
+    },
+    {
+      "Ten": "ma_giam_gia",
+      "Gia_tri": "GIAM10"
+    }
+  ],
+  "CacBuoc": [
+    {
+      "TC_ID": "TC01",
+      "Buoc": 1,
+      "Hanh_dong": "mo_trang",
+      "Doi_tuong": "{{base_url}}",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC01",
+      "Buoc": 2,
+      "Hanh_dong": "nhap",
+      "Doi_tuong": "Email",
+      "Du_lieu": "{{email}}",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC01",
+      "Buoc": 3,
+      "Hanh_dong": "nhap",
+      "Doi_tuong": "Mật khẩu",
+      "Du_lieu": "{{mat_khau}}",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC01",
+      "Buoc": 4,
+      "Hanh_dong": "bam",
+      "Doi_tuong": "Đăng nhập",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC01",
+      "Buoc": 5,
+      "Hanh_dong": "kiem_tra_thay",
+      "Doi_tuong": "Sản phẩm",
+      "Du_lieu": "",
+      "Mong_doi": "Sản phẩm"
+    },
+    {
+      "TC_ID": "TC01",
+      "Buoc": 6,
+      "Hanh_dong": "kiem_tra_thay",
+      "Doi_tuong": "Xin chào, QC Demo",
+      "Du_lieu": "",
+      "Mong_doi": "Xin chào, QC Demo"
+    },
+    {
+      "TC_ID": "TC02",
+      "Buoc": 1,
+      "Hanh_dong": "mo_trang",
+      "Doi_tuong": "{{base_url}}",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC02",
+      "Buoc": 2,
+      "Hanh_dong": "nhap",
+      "Doi_tuong": "Email",
+      "Du_lieu": "{{email}}",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC02",
+      "Buoc": 3,
+      "Hanh_dong": "nhap",
+      "Doi_tuong": "Mật khẩu",
+      "Du_lieu": "{{mat_khau_sai}}",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC02",
+      "Buoc": 4,
+      "Hanh_dong": "bam",
+      "Doi_tuong": "Đăng nhập",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC02",
+      "Buoc": 5,
+      "Hanh_dong": "kiem_tra_thay",
+      "Doi_tuong": "Email hoặc mật khẩu không đúng",
+      "Du_lieu": "",
+      "Mong_doi": "Email hoặc mật khẩu không đúng"
+    },
+    {
+      "TC_ID": "TC03",
+      "Buoc": 1,
+      "Hanh_dong": "mo_trang",
+      "Doi_tuong": "{{base_url}}",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC03",
+      "Buoc": 2,
+      "Hanh_dong": "bam",
+      "Doi_tuong": "Đăng nhập",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC03",
+      "Buoc": 3,
+      "Hanh_dong": "kiem_tra_thay",
+      "Doi_tuong": "Vui lòng nhập đầy đủ email và mật khẩu",
+      "Du_lieu": "",
+      "Mong_doi": "Vui lòng nhập đầy đủ email và mật khẩu"
+    },
+    {
+      "TC_ID": "TC04",
+      "Buoc": 1,
+      "Hanh_dong": "mo_trang",
+      "Doi_tuong": "{{base_url}}",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC04",
+      "Buoc": 2,
+      "Hanh_dong": "nhap",
+      "Doi_tuong": "Email",
+      "Du_lieu": "{{email}}",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC04",
+      "Buoc": 3,
+      "Hanh_dong": "nhap",
+      "Doi_tuong": "Mật khẩu",
+      "Du_lieu": "{{mat_khau}}",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC04",
+      "Buoc": 4,
+      "Hanh_dong": "bam",
+      "Doi_tuong": "Đăng nhập",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC04",
+      "Buoc": 5,
+      "Hanh_dong": "bam",
+      "Doi_tuong": "Thêm Balo vào giỏ",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC04",
+      "Buoc": 6,
+      "Hanh_dong": "bam",
+      "Doi_tuong": "Giỏ hàng (1)",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC04",
+      "Buoc": 7,
+      "Hanh_dong": "kiem_tra_thay",
+      "Doi_tuong": "Giỏ hàng (1)",
+      "Du_lieu": "",
+      "Mong_doi": "Giỏ hàng (1)"
+    },
+    {
+      "TC_ID": "TC04",
+      "Buoc": 8,
+      "Hanh_dong": "kiem_tra_gia_tri",
+      "Doi_tuong": "Tổng tiền",
+      "Du_lieu": "",
+      "Mong_doi": "500.000 đ"
+    },
+    {
+      "TC_ID": "TC05",
+      "Buoc": 1,
+      "Hanh_dong": "mo_trang",
+      "Doi_tuong": "{{base_url}}",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC05",
+      "Buoc": 2,
+      "Hanh_dong": "nhap",
+      "Doi_tuong": "Email",
+      "Du_lieu": "{{email}}",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC05",
+      "Buoc": 3,
+      "Hanh_dong": "nhap",
+      "Doi_tuong": "Mật khẩu",
+      "Du_lieu": "{{mat_khau}}",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC05",
+      "Buoc": 4,
+      "Hanh_dong": "bam",
+      "Doi_tuong": "Đăng nhập",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC05",
+      "Buoc": 5,
+      "Hanh_dong": "bam",
+      "Doi_tuong": "Thêm Balo vào giỏ",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC05",
+      "Buoc": 6,
+      "Hanh_dong": "bam",
+      "Doi_tuong": "Giỏ hàng (1)",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC05",
+      "Buoc": 7,
+      "Hanh_dong": "nhap",
+      "Doi_tuong": "Mã giảm giá",
+      "Du_lieu": "{{ma_giam_gia}}",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC05",
+      "Buoc": 8,
+      "Hanh_dong": "bam",
+      "Doi_tuong": "Áp dụng",
+      "Du_lieu": "",
+      "Mong_doi": ""
+    },
+    {
+      "TC_ID": "TC05",
+      "Buoc": 9,
+      "Hanh_dong": "kiem_tra_gia_tri",
+      "Doi_tuong": "Tổng tiền",
+      "Du_lieu": "",
+      "Mong_doi": "450.000 đ"
+    }
+  ]
+}
