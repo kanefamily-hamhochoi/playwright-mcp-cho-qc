@@ -329,7 +329,7 @@ FAIL có thể do web sai, cũng có thể do testbed viết sai. Hãy thử l�
 
 Bước 8 dùng Copilot nên mỗi lần chạy đều tốn credit. Khi testbed đã đúng, hãy chạy bằng Playwright Test. Nó đọc thẳng file Excel và không dùng AI.
 
-1. Mở Terminal trong thư mục `bo-thuc-hanh`. Lần đầu tiên, chạy lệnh cài đặt (máy cần có Google Chrome):
+1. Mở Terminal trong thư mục `bo-thuc-hanh`. Dòng nhắc phải có chữ `bo-thuc-hanh`; không có thì bấm **File > Open Folder** và chọn lại thư mục. Lần đầu tiên, chạy lệnh cài đặt (máy cần có Google Chrome):
 
 ````bash
 npm ci
@@ -341,7 +341,7 @@ npm ci
 npx playwright test
 ````
 
-**Đúng khi:** thấy `4 PASS, 1 FAIL`, và `testbed/BaoCao.xlsx` được ghi lại. Web demo tự bật nếu chưa chạy.
+**Đúng khi:** thấy `4 PASS, 1 FAIL`, và `testbed/BaoCao.xlsx` được ghi lại. Ảnh lúc lỗi là `testbed/TC05.png`. Web demo tự bật nếu chưa chạy.
 
 | Việc | Lệnh |
 | --- | --- |
@@ -350,6 +350,8 @@ npx playwright test
 | Mở báo cáo HTML | `npx playwright show-report` |
 | Chạy file testbed khác (Windows PowerShell) | `$env:TESTBED="testbed/TEN_FILE_Testbed.xlsx"; npx playwright test` |
 | Chạy file testbed khác (Mac) | `TESTBED="testbed/TEN_FILE_Testbed.xlsx" npx playwright test` |
+
+Xem báo cáo HTML xong thì nhấn `Ctrl + C` trong Terminal để tắt (máy Mac cũng là `Ctrl + C`).
 
 Trên Windows, PowerShell nhớ tên file này cho đến khi bạn đóng Terminal. Muốn chạy lại file cũ thì mở Terminal mới.
 
@@ -361,6 +363,8 @@ Trên Windows, PowerShell nhớ tên file này cho đến khi bạn đóng Termi
 - **Mong_doi** ở bước `kiem_tra_thay` phải ghi đủ nguyên câu hiện trên trang.
 - `kiem_tra_khong_thay` nên đặt sau một bước `kiem_tra_thay`, để chắc trang đã cập nhật.
 - Hai nút trùng tên thì máy không tự chọn, test case đó thành BLOCKED.
+
+**FAIL** là trang khác với mong đợi. **BLOCKED** là máy chưa kiểm tra được, thường do testbed ghi sai chữ.
 
 ### Mật khẩu của dự án thật
 
@@ -379,6 +383,8 @@ QC_MAT_KHAU='mat-khau-test' npx playwright test
 ````
 
 Dữ liệu `env:` chỉ dùng được ở bước `nhap`, và không bị ghi vào báo cáo.
+
+Muốn thử với ShopVui thì dùng mật khẩu giả `Demo@123`; kết quả vẫn là `4 PASS, 1 FAIL`. Thử xong, đổi ô Gia_tri về lại `Demo@123` trước khi sang bước 11, vì Azure chưa có mật khẩu đó.
 
 ---
 
@@ -635,6 +641,7 @@ Giờ này tính theo UTC, nên `0` giờ là 7:00 sáng giờ Việt Nam. Muố
 | Hiện tượng | Cách xử lý |
 | --- | --- |
 | `npm.ps1 cannot be loaded because running scripts is disabled` | Windows đang chặn script PowerShell. Dùng `npm.cmd ci` và `npx.cmd playwright test` thay cho `npm ci` và `npx playwright test` |
+| `npm ci` hoặc `npx` báo không tìm thấy `package.json` | Terminal đang đứng sai thư mục. Bấm **File > Open Folder**, chọn `bo-thuc-hanh`, rồi mở Terminal mới |
 | `Chromium distribution 'chrome' is not found` | Máy chưa có Google Chrome. Cài từ https://www.google.com/chrome rồi chạy lại |
 | `KHÔNG GHI ĐƯỢC testbed/BaoCao.xlsx` | Đóng file này trong Excel rồi chạy lại |
 | `Không tìm thấy "..." trên trang` | Sửa cột Doi_tuong trong testbed cho đúng chữ hiện trên trang |
