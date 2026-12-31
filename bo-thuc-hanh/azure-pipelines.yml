@@ -1,4 +1,4 @@
-# Chạy testbed mỗi ngày trên Azure DevOps. Cách gắn vào dự án: xem bước 11 trong HUONG-DAN.md.
+# Chạy testbed mỗi ngày trên Azure DevOps. Cách gắn vào dự án: xem bước 11 trong README.md (trong file zip: HUONG-DAN.md).
 trigger: none
 pr: none
 
