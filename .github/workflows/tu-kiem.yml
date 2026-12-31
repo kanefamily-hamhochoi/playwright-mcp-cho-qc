@@ -1,0 +1,74 @@
+# Tự kiểm bo-thuc-hanh trên ba hệ điều hành, bằng đúng các lệnh ghi trong README.md.
+name: Tự kiểm bộ thực hành
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  bo-thuc-hanh:
+    name: ${{ matrix.ten }}
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false # máy này lỗi thì các máy khác vẫn chạy hết
+      matrix:
+        include:
+          - { ten: Windows, may: windows-latest, shell: powershell } # Windows PowerShell 5.1, có sẵn trên mọi máy Windows
+          - { ten: macOS, may: macos-latest, shell: bash }
+          - { ten: Ubuntu, may: ubuntu-latest, shell: bash }
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+        working-directory: bo-thuc-hanh
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Cài thư viện
+        run: npm ci
+
+      - name: Kiểm tra bộ chạy (11 test)
+        run: npm run test:bo-chay
+
+      # TC05 là lỗi cố ý của bài tập nên lệnh này luôn báo lỗi. Bước ngay sau mới quyết định đạt hay không.
+      - name: Chạy testbed (TC05 cố ý FAIL)
+        id: testbed
+        continue-on-error: true
+        run: npx playwright test
+      - name: Kết quả phải là 4 PASS, chỉ TC05 FAIL
+        run: node ../.github/kiem-tra/kiem-ket-qua.mjs ${{ steps.testbed.outcome }} TC01 TC02 TC03 TC04 TC05
+
+      # Bước 10 của README: chạy file testbed khác. File này chỉ có TC01 và TC05, nên nếu biến TESTBED
+      # không có tác dụng thì sẽ ra đủ 5 test case và bước kiểm kết quả báo đỏ.
+      - name: Tạo testbed khác (Windows)
+        if: runner.os == 'Windows'
+        run: node ../.github/kiem-tra/tao-testbed-khac.mjs testbed/TEN_FILE_Testbed.xlsx TC01 TC05
+      - name: Chạy testbed khác bằng biến TESTBED (Windows, TC05 cố ý FAIL)
+        if: runner.os == 'Windows'
+        id: testbed-khac
+        continue-on-error: true
+        run: $env:TESTBED="testbed/TEN_FILE_Testbed.xlsx"; npx playwright test
+      - name: Kết quả phải là TC01 PASS, TC05 FAIL (Windows)
+        if: runner.os == 'Windows'
+        run: node ../.github/kiem-tra/kiem-ket-qua.mjs ${{ steps.testbed-khac.outcome }} TC01 TC05
+
+      - name: Lưu báo cáo khi có lỗi
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bao-cao-${{ matrix.ten }}
+          path: |
+            bo-thuc-hanh/testbed/BaoCao.xlsx
+            bo-thuc-hanh/testbed/*.png
+            bo-thuc-hanh/playwright-report/
+          if-no-files-found: ignore
