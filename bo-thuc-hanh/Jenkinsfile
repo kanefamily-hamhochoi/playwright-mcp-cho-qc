@@ -1,4 +1,4 @@
-// Chạy testbed mỗi ngày trên Jenkins. Cách gắn vào dự án: xem bước 12 trong HUONG-DAN.md.
+// Chạy testbed mỗi ngày trên Jenkins. Cách gắn vào dự án: xem bước 12 trong README.md.
 def chay(String lenh) {
     if (isUnix()) {
         sh lenh

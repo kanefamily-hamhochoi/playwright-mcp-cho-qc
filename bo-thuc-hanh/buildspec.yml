@@ -1,4 +1,4 @@
-# Chạy testbed trên AWS CodeBuild. Cách gắn vào dự án và đặt lịch: xem bước 13 trong HUONG-DAN.md.
+# Chạy testbed trên AWS CodeBuild. Cách gắn vào dự án và đặt lịch: xem bước 13 trong README.md.
 # Dùng image aws/codebuild/standard:7.0, có sẵn Google Chrome.
 version: 0.2
 

@@ -348,7 +348,10 @@ npx playwright test
 | Chỉ chạy một test case (không ghi đè báo cáo Excel) | `npx playwright test -g TC05` |
 | Xem trình duyệt chạy | `npx playwright test --headed` |
 | Mở báo cáo HTML | `npx playwright show-report` |
-| Chạy file testbed khác (PowerShell) | `$env:TESTBED="testbed/TEN_FILE_Testbed.xlsx"; npx playwright test` |
+| Chạy file testbed khác (Windows PowerShell) | `$env:TESTBED="testbed/TEN_FILE_Testbed.xlsx"; npx playwright test` |
+| Chạy file testbed khác (Mac) | `TESTBED="testbed/TEN_FILE_Testbed.xlsx" npx playwright test` |
+
+Trên Windows, PowerShell nhớ tên file này cho đến khi bạn đóng Terminal. Muốn chạy lại file cũ thì mở Terminal mới.
 
 ### Sửa testbed
 
@@ -361,10 +364,18 @@ npx playwright test
 
 ### Mật khẩu của dự án thật
 
-Không ghi mật khẩu vào Excel. Trong sheet DuLieu, ghi `env:QC_MAT_KHAU` ở cột Gia_tri, rồi đặt biến trước khi chạy:
+Không ghi mật khẩu vào Excel. Trong sheet DuLieu, ghi `env:QC_MAT_KHAU` ở cột Gia_tri, rồi đặt biến trước khi chạy. Thay `mat-khau-test` bằng mật khẩu test và giữ nguyên dấu nháy đơn.
+
+Windows PowerShell:
 
 ````powershell
-$env:QC_MAT_KHAU="mat-khau-test"; npx playwright test
+$env:QC_MAT_KHAU='mat-khau-test'; npx playwright test
+````
+
+Mac:
+
+````bash
+QC_MAT_KHAU='mat-khau-test' npx playwright test
 ````
 
 Dữ liệu `env:` chỉ dùng được ở bước `nhap`, và không bị ghi vào báo cáo.
@@ -373,19 +384,173 @@ Dữ liệu `env:` chỉ dùng được ở bước `nhap`, và không bị ghi 
 
 ## Bước 11: Tự chạy mỗi ngày trên Azure DevOps
 
-File `azure-pipelines.yml` đã đặt lịch 7:00 sáng giờ Việt Nam, trên nhánh `main`.
+File `azure-pipelines.yml` đã đặt lịch 7:00 sáng giờ Việt Nam, trên nhánh `main`. Hãy làm bước 10 trước, chạy được trên máy mình rồi mới làm bước này.
 
-1. Đưa **nội dung bên trong** `bo-thuc-hanh` lên một repo Azure DevOps, nhánh `main`. File `azure-pipelines.yml` phải nằm ngay ngoài cùng.
-2. Vào **Pipelines > New pipeline > Azure Repos Git**, chọn repo, chọn **Existing Azure Pipelines YAML file**, rồi chọn `/azure-pipelines.yml`.
-3. Bấm **Run** để chạy thử.
-4. Xem kết quả ở tab **Tests**. Tải `BaoCao.xlsx`, ảnh lỗi và báo cáo HTML ở mục artifact của lần chạy.
+- **Repo** là tủ hồ sơ trên mạng, nơi cất bộ testbed.
+- **Pipeline** là danh sách việc máy phải làm: cài đặt, chạy test, cất báo cáo. Danh sách này có sẵn trong `azure-pipelines.yml`.
 
-**Đúng khi:** tab **Tests** có 5 test case. Pipeline demo **báo đỏ** vì TC05 là lỗi cố ý.
+### 11A. Tạo repo trống
 
-- **Đổi giờ chạy:** sửa dòng `cron`. Giờ ghi theo UTC, tức giờ Việt Nam trừ 7.
-- **Mật khẩu:** vào **Edit > Variables**, thêm biến và chọn **Keep this value secret**. Sau đó bỏ dấu `#` ở phần `env:` trong `azure-pipelines.yml`.
-- **Web nội bộ:** máy của Microsoft không vào được mạng công ty. Hãy nhờ quản trị viên cấp self-hosted agent rồi sửa phần `pool`.
-- **Báo lỗi `No hosted parallelism`:** tổ chức chưa được cấp máy chạy, hãy nhờ quản trị viên Azure DevOps.
+Bạn cần một project Azure DevOps của công ty. Chưa có thì nhờ quản lý cấp quyền.
+
+1. Mở https://dev.azure.com, đăng nhập tài khoản công ty rồi bấm vào project của bạn.
+2. Bấm **Repos** ở cột bên trái.
+3. Bấm tên repo ở phía trên trang, chọn **New repository**.
+4. Ở ô tên, dán:
+
+````
+shopvui-testbed
+````
+
+5. **Bỏ dấu chọn README.** Repo phải trống thì bước sau mới đưa file lên được.
+6. Bấm **Create**, rồi chép địa chỉ `https://...` hiện trên trang.
+
+**Đúng khi:** trang báo repo đang trống và có địa chỉ để chép.
+
+### 11B. Đưa bộ testbed lên repo
+
+Các lệnh `git` dưới đây giống nhau trên Mac và Windows. Dán từng lệnh một.
+
+1. Trong VS Code, mở đúng thư mục `bo-thuc-hanh`, bấm **Terminal > New Terminal**, rồi xem máy đã có Git chưa:
+
+````bash
+git --version
+````
+
+Chưa hiện số phiên bản thì cài Git, sau đó tắt hẳn VS Code rồi mở lại:
+
+| Máy | Cách cài |
+| --- | --- |
+| Windows | Tải ở https://git-scm.com/downloads, mở file vừa tải và cài với các lựa chọn có sẵn |
+| Mac | Chạy lệnh `xcode-select --install`, bấm **Install** ở cửa sổ hiện ra và đợi cài xong |
+
+Riêng máy Mac, cài thêm [Git Credential Manager](https://github.com/git-ecosystem/git-credential-manager/releases/latest) (chọn file đuôi `.pkg`) để đăng nhập Azure DevOps bằng trình duyệt. Bản Git cho Windows đã có sẵn phần này.
+
+2. Lần đầu dùng Git trên máy này thì khai báo tên và email. Thay phần viết HOA:
+
+````bash
+git config --global user.name "TEN CUA BAN"
+````
+
+````bash
+git config --global user.email "EMAIL_CONG_TY"
+````
+
+3. Gom toàn bộ file thành một gói:
+
+````bash
+git init -b main
+````
+
+````bash
+git add .
+````
+
+````bash
+git commit -m "Bo testbed ShopVui"
+````
+
+Windows có thể hiện cảnh báo `LF will be replaced by CRLF`. Bỏ qua được, đây không phải lỗi.
+
+4. Nối tới repo. Thay `DIA_CHI_REPO` bằng địa chỉ đã chép ở bước 11A:
+
+````bash
+git remote add origin DIA_CHI_REPO
+````
+
+5. Đưa lên nhánh `main`. Nếu trình duyệt mở ra hỏi, hãy đăng nhập tài khoản công ty:
+
+````bash
+git push -u origin main
+````
+
+6. Mở lại trang **Repos** trên Azure DevOps và tải lại trang.
+
+**Đúng khi:** thấy các file trên trang, và `azure-pipelines.yml` nằm **ngay ngoài cùng**, không nằm trong thư mục con `bo-thuc-hanh`.
+
+### 11C. Tạo pipeline và chạy thử
+
+1. Bấm **Pipelines** ở cột bên trái, rồi bấm **New pipeline**. Project chưa có pipeline nào thì nút có thể tên là **Create Pipeline**.
+2. Chọn **Azure Repos Git**, rồi chọn repo `shopvui-testbed`.
+3. Chọn **Existing Azure Pipelines YAML file**.
+4. Ở ô **Path**, chọn `/azure-pipelines.yml`, rồi bấm **Continue**.
+5. Bấm **Run** để chạy thử và đợi vài phút.
+6. Xem kết quả ở tab **Tests**. Danh sách có thể chỉ hiện test case lỗi; muốn thấy đủ thì bỏ bộ lọc.
+7. Ở tab **Summary**, bấm vào mục artifact (chữ `published`) để tải `bao-cao-excel` (có `BaoCao.xlsx` và ảnh lỗi) và `bao-cao-html`.
+
+**Đúng khi:** tab **Tests** ghi tổng cộng 5 test case, 4 đạt, 1 lỗi. Pipeline demo **báo đỏ** vì TC05 là lỗi cố ý.
+
+Muốn chắc là lịch đã nhận: mở pipeline, bấm dấu ba chấm ở góc trên bên phải, chọn **Scheduled runs** để xem các lần chạy sắp tới.
+
+### 11D. Đưa bản mới lên sau khi sửa
+
+Azure chạy bản trên repo, **không phải bản trên máy bạn**. Mỗi lần sửa testbed hoặc đổi giờ chạy, hãy lưu file, chạy thử trên máy như bước 10, rồi dán lần lượt ba lệnh này trong thư mục `bo-thuc-hanh`:
+
+````bash
+git add .
+````
+
+````bash
+git commit -m "Cap nhat testbed"
+````
+
+````bash
+git push
+````
+
+**Đúng khi:** mở file vừa sửa trên trang **Repos** thì thấy ngày giờ cập nhật mới. Lần chạy sau sẽ dùng bản này; muốn chạy ngay thì mở pipeline và bấm **Run pipeline**.
+
+> Lệnh `git commit` báo `nothing to commit` nghĩa là chưa có gì thay đổi. Hãy xem đã lưu file trong Excel hoặc VS Code chưa.
+
+### 11E. Đổi giờ chạy
+
+1. Mở `azure-pipelines.yml`, tìm dòng này:
+
+````yaml
+  - cron: '0 0 * * *' # giờ UTC, tức 7:00 sáng giờ Việt Nam
+````
+
+2. Số thứ nhất là phút, số thứ hai là giờ. Giờ cần ghi là giờ Việt Nam trừ 7; ra số âm thì cộng thêm 24.
+
+| Muốn chạy lúc (giờ Việt Nam) | Ghi |
+| --- | --- |
+| 7:00 | `'0 0 * * *'` |
+| 9:00 | `'0 2 * * *'` |
+| 6:00 | `'0 23 * * *'` |
+
+3. Lưu file, rồi đưa bản mới lên bằng ba lệnh ở bước 11D.
+
+**Đúng khi:** mục **Scheduled runs** hiện giờ mới.
+
+### 11F. Cất mật khẩu trong Azure
+
+Chỉ cần khi testbed dùng `env:QC_MAT_KHAU` như ở bước 10.
+
+1. Mở pipeline, bấm **Edit**, rồi bấm **Variables > New variable**.
+2. Ô **Name** ghi `QC_MAT_KHAU`, ô **Value** nhập mật khẩu test.
+3. Đánh dấu **Keep this value secret**, bấm **OK**, rồi bấm **Save**.
+4. Trong `azure-pipelines.yml`, ở việc `Chạy testbed`, sửa phần `env:` thành đúng như sau. Xóa cả dấu `#` và một khoảng trắng ngay sau nó, để `env:` thẳng cột với `displayName`:
+
+````yaml
+    env:
+      QC_MAT_KHAU: $(QC_MAT_KHAU)
+````
+
+5. Đưa bản mới lên bằng ba lệnh ở bước 11D, rồi bấm **Run pipeline**.
+
+**Đúng khi:** lần chạy không báo `chưa đặt biến môi trường QC_MAT_KHAU`.
+
+### Lỗi hay gặp ở bước 11
+
+| Hiện tượng | Cách xử lý |
+| --- | --- |
+| `Author identity unknown` | Làm mục 2 của bước 11B, rồi chạy lại lệnh `git commit` |
+| `remote origin already exists` | Chạy `git remote set-url origin DIA_CHI_REPO` với địa chỉ đúng |
+| `git push` bị `rejected` ở lần đầu | Repo chưa trống, thường do còn README. Tạo repo mới và bỏ dấu chọn README |
+| `git push` hỏi mật khẩu trong Terminal, hoặc báo `Authentication failed` | Mật khẩu công ty không dùng được ở đây. Cài Git Credential Manager như mục 1 của bước 11B, mở Terminal mới rồi chạy lại |
+| `No hosted parallelism` | Tổ chức chưa được cấp máy chạy, hãy nhờ quản trị viên Azure DevOps |
+| Không mở được web nội bộ | Máy của Microsoft không vào được mạng công ty. Hãy nhờ quản trị viên cấp self-hosted agent rồi sửa phần `pool` |
+| Đến giờ mà không chạy | Xem **Scheduled runs**. Nếu trống, kiểm tra `azure-pipelines.yml` đã có trên nhánh `main` chưa |
 
 ---
 
